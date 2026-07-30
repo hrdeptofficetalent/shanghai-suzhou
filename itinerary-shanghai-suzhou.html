@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanghai & Suzhou Complete Interactive Itinerary (Day 1 - Day 8)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Ma+Shan+Zheng&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c3b3a;
+    --ink-deep:#122726;
+    --paper:#f3ecdc;
+    --paper-2:#e9dfc7;
+    --seal:#a3352b;
+    --jade:#6e8f82;
+    --charcoal:#2a2622;
+    --gold:#b8925a;
+    --metro-1:#e4002b;
+    --metro-2:#91c73e;
+    --metro-7:#e46c0a;
+    --metro-8:#0080c0;
+    --metro-10:#c383b5;
+    --metro-11:#82338d;
+    --metro-16:#1c9991;
+    --metro-default:#6e8f82;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(110,143,130,0.10), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(163,53,43,0.07), transparent 40%);
+    color:var(--charcoal);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .hero{
+    position:relative;
+    padding:50px 20px 40px;
+    text-align:center;
+    background:linear-gradient(180deg, var(--ink) 0%, var(--ink-deep) 100%);
+    color:var(--paper);
+  }
+  .hero-eyebrow{
+    font-family:'Ma Shan Zheng',cursive;
+    font-size:26px;
+    color:var(--gold);
+    letter-spacing:2px;
+    margin-bottom:4px;
+    display:block;
+  }
+  .hero h1{
+    font-family:'Noto Serif SC',serif;
+    font-weight:900;
+    font-size:clamp(24px,5vw,40px);
+    margin:0 0 10px;
+    line-height:1.2;
+  }
+  .hero h1 span{color:var(--gold);}
+  .hero p.sub{
+    font-size:14px;
+    max-width:680px;
+    margin:0 auto;
+    color:#cfe0da;
+    line-height:1.5;
+  }
+  .hero-meta{margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .hero-chip{
+    border:1px solid rgba(243,236,220,0.35);
+    padding:5px 12px;border-radius:999px;font-size:12px;
+    color:var(--paper);background:rgba(243,236,220,0.06);
+  }
+  .hero-chip b{color:var(--gold);}
+
+  .timeline{max-width:850px;margin:30px auto;padding:0 15px 50px;}
+
+  .day{position:relative;margin-bottom:50px;}
+  .day-head{position:relative;text-align:center;margin-bottom:20px;}
+  .day-num-wrap{
+    display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);
+    padding:6px 18px;border-radius:999px;box-shadow:0 4px 12px rgba(28,59,58,0.2);
+  }
+  .day-num{font-family:'Noto Serif SC',serif;font-weight:700;font-size:13px;color:var(--gold);}
+  .day-date{font-size:12.5px;}
+  .day-title{
+    font-family:'Noto Serif SC',serif;font-weight:700;font-size:clamp(18px,3vw,22px);
+    margin:10px 0 2px;color:var(--ink-deep);
+  }
+
+  .route-map-card{
+    background:#fff8eb;border:1px solid var(--gold);
+    border-radius:12px;padding:14px 16px;margin:0 auto 20px;
+    max-width:720px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.04);
+  }
+  .route-map-card h4{margin:0 0 6px;font-size:14.5px;color:var(--ink-deep);}
+  .route-map-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--seal);color:#fff;text-decoration:none;
+    padding:8px 16px;border-radius:8px;font-weight:600;font-size:12px;
+    transition:transform 0.2s, background 0.2s;
+  }
+  .route-map-btn:hover{background:#822820;transform:translateY(-1px);}
+
+  .stops{display:grid;grid-template-columns:1fr;gap:16px;max-width:720px;margin:0 auto;}
+
+  .stop-card{
+    background:#fffdf7;border:1px solid var(--paper-2);
+    border-radius:14px;padding:16px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.03);
+    display:flex;gap:16px;flex-direction:row;
+  }
+  @media(max-width:550px){
+    .stop-card{flex-direction:column;}
+    .stop-thumb{width:100% !important;height:160px !important;}
+  }
+
+  .stop-thumb{
+    flex:0 0 130px;width:130px;height:130px;border-radius:10px;
+    overflow:hidden;background:var(--paper-2);position:relative;
+  }
+  .stop-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .stop-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;}
+  
+  .stop-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+  .stop-time{
+    font-size:11px;font-weight:700;color:var(--seal);
+    background:rgba(163,53,43,0.08);padding:3px 8px;border-radius:6px;
+  }
+  .stop-hours{font-size:11px;color:var(--jade);font-weight:600;}
+
+  .stop-name{font-family:'Noto Serif SC',serif;font-weight:700;font-size:16px;color:var(--ink-deep);margin-bottom:4px;}
+  .stop-address{font-size:11.5px;color:#7a7265;margin-bottom:8px;line-height:1.3;}
+  
+  .metro-box{
+    background:#f4f8f6;border-left:4px solid var(--jade);
+    padding:8px 10px;border-radius:0 6px 6px 0;margin-bottom:10px;
+    font-size:12px;color:var(--ink-deep);line-height:1.4;
+  }
+  .metro-badge{
+    display:inline-block;padding:2px 6px;border-radius:4px;
+    color:#fff;font-size:10.5px;font-weight:700;margin-right:4px;
+  }
+  .line-1{background:var(--metro-1);}
+  .line-2{background:var(--metro-2);}
+  .line-7{background:var(--metro-7);}
+  .line-8{background:var(--metro-8);}
+  .line-10{background:var(--metro-10);}
+  .line-11{background:var(--metro-11);}
+  .line-16{background:var(--metro-16);}
+  .line-default{background:var(--metro-default);}
+
+  .stop-note{font-size:12px;color:#4a443b;line-height:1.4;margin-bottom:10px;}
+
+  .map-btn{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11.5px;font-weight:600;color:var(--ink);
+    background:var(--paper-2);text-decoration:none;
+    padding:5px 12px;border-radius:6px;width:fit-content;
+    transition:background 0.2s;
+  }
+  .map-btn:hover{background:var(--jade);color:#fff;}
+
+  footer{text-align:center;padding:20px;color:#8a8271;font-size:12px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-eyebrow">上海 · 苏州</span>
+  <h1>Shanghai <span>·</span> Suzhou <span>·</span> Complete Itinerary</h1>
+  <p class="sub">Panduan Perjalanan 8 Hari Lengkap dengan Rute Searah, Kuliner &amp; Bakery Viral (TripAdvisor), Metro Line, Jam Buka, &amp; Navigasi Maps.</p>
+  <div class="hero-meta">
+    <span class="hero-chip"><b>8 Hari</b> Full Itinerary</span>
+    <span class="hero-chip">Base: <b>Hanting Premium Hotel East Nanjing Rd</b></span>
+    <span class="hero-chip"><b>Rute Padat &amp; Kuliner Searah</b></span>
+  </div>
+</div>
+
+<div class="timeline">
+  <div id="days"></div>
+</div>
+
+<footer>Itinerary Terintegrasi Shanghai - Suzhou</footer>
+
+<script>
+const DATA = [
+  {
+    dayNum: "Day 1",
+    date: "Sun, Oct 11",
+    title: "Kedatangan, Pudong Skyline & Museum Arts (Rute Searah)",
+    routeMap: "https://maps.google.com/?saddr=Shanghai+Pudong+International+Airport&daddr=Hanting+Premium+Hotel+Shanghai+East+Nanjing+Road+to:China+Art+Museum+Shanghai+to:AP+Plaza+Shanghai+to:Oriental+Pearl+Tower+Shanghai+to:Shanghai+Tower",
+    stops: [
+      {
+        time: "10:00",
+        hours: "24 Jam Operasional",
+        name: "Shanghai Pudong International Airport (PVG)",
+        address: "S122 Yingbin Expy, Pudong, Shanghai",
+        metroLine: "Line 2",
+        metroClass: "line-2",
+        metroText: "Mulai perjalanan naik <b>Metro Line 2</b> (Hijau) langsung menuju kota tanpa transit.",
+        note: "Mendarat, pengurusan imigrasi, dan pengambilan bagasi.",
+        img: "https://images.unsplash.com/photo-1542296332-2e4473faf563?w=500&q=80",
+        map: "https://maps.google.com/?q=Shanghai+Pudong+International+Airport"
+      },
+      {
+        time: "12:00",
+        hours: "Check-in 14:00 (Bisa Titip Bagasi)",
+        name: "Hanting Premium Hotel Shanghai East Nanjing Road",
+        address: "No. 200 Middle Henan Road, Huangpu District, Shanghai",
+        metroLine: "Line 2 / Exit 1",
+        metroClass: "line-2",
+        metroText: "Turun di <b>Stasiun East Nanjing Road</b> (Line 2, Exit 1/4). Jalan kaki ~3 menit.",
+        note: "Drop bagasi di resepsionis hotel.",
+        img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&q=80",
+        map: "https://maps.google.com/?q=Hanting+Premium+Hotel+Shanghai+East+Nanjing+Road"
+      },
+      {
+        time: "13:30",
+        hours: "10:00 - 18:00 (Tutup SENIN)",
+        name: "China Art Museum, Shangnan Road (中华艺术宫)",
+        address: "No. 205 Shangnan Road, Pudong New Area, Shanghai",
+        metroLine: "Line 8 / Exit 3",
+        metroClass: "line-8",
+        metroText: "Naik <b>Line 8</b> (Biru) dari East Nanjing Rd ➔ Turun di <b>Stasiun China Art Museum</b>.",
+        note: "Museum seni megah berbentuk kubah merah tradisional.",
+        img: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=500&q=80",
+        map: "https://maps.google.com/?q=China+Art+Museum+Shanghai"
+      },
+      {
+        time: "15:30",
+        hours: "10:00 - 20:00",
+        name: "A.P. Plaza Tailor-Made & Clothes Market",
+        address: "2000 Century Ave, Science and Technology Museum Station, Pudong, Shanghai",
+        metroLine: "Line 7 ➔ Line 2",
+        metroClass: "line-7",
+        metroText: "Dari Yaohua Rd naik <b>Line 7</b> ➔ Transit ke <b>Line 2</b> di Longyang Rd ➔ Turun di <b>Science & Tech Museum Station</b>.",
+        note: "Pasar grosir pakaian custom terbesar di dalam stasiun.",
+        img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&q=80",
+        map: "https://maps.google.com/?q=AP+Plaza+Shanghai"
+      },
+      {
+        time: "17:30 - 20:30",
+        hours: "08:30 - 22:00",
+        name: "Kawasan Lujiazui (Oriental Pearl, SWFC, Shanghai Tower)",
+        address: "Lujiazui Pedestrian Walkway, Pudong, Shanghai",
+        metroLine: "Line 2 / Exit 1",
+        metroClass: "line-2",
+        metroText: "Naik <b>Line 2</b> (1 stasiun) ➔ Turun di <b>Stasiun Lujiazui</b>.",
+        note: "Menikmati pemandangan gedung pencakar langit melalui Lujiazui Skywalk.",
+        img: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=500&q=80",
+        map: "https://maps.google.com/?q=Lujiazui+Shanghai"
+      }
+    ]
+  },
+  {
+    dayNum: "Day 2",
+    date: "Mon, Oct 12",
+    title: "Shanghai Disneyland & Sate Domba Panggang Malam",
+    routeMap: "https://maps.google.com/?saddr=Hanting+Premium+Hotel+Shanghai+East+Nanjing+Road&daddr=Shanghai+Disneyland+to:Long+Time+Ago+Mutton+Chuan+Changli+Rd",
+    stops: [
+      {
+        time: "08:30",
+        hours: "08:30 - 21:30",
+        name: "Shanghai Disneyland Park (上海迪士尼乐园)",
+        address: "4MV5+9W, Pudong, Shanghai",
+        metroLine: "Line 11 / Exit 1",
+        metroClass: "line-11",
+        metroText: "Dari East Nanjing Rd naik <b>Line 2</b> ➔ Transit di Longyang Rd ke <b>Line 16</b> / Luoshan Rd ke <b>Line 11</b> ➔ Turun di <b>Disney Resort Station</b>.",
+        note: "Seharian penuh di wahana permainan, parade, hingga pertunjukan kembang api.",
+        img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=500&q=80",
+        map: "https://maps.google.com/?q=Shanghai+Disneyland"
+      },
+      {
+        time: "21:30",
+        hours: "11:00 - 02:00 (Subuh)",
+        name: "Long Time Ago Mutton Chuan - Changli Rd (很久以前羊肉串)",
+        address: "No. 337 Changli Road, Pudong New Area, Shanghai",
+        metroLine: "Line 11 ➔ Line 8 / Exit 3",
+        metroClass: "line-8",
+        metroText: "Naik <b>Line 11</b> dari Disney ➔ Transit di Oriental Sports Center ke <b>Line 8</b> ➔ Turun di <b>Stasiun Changli Road</b>.",
+        note: "Kuliner malam sate domba panggang populer favorit wisatawan & warga lokal.",
+        img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80",
+        map: "https://maps.google.com/?q=Long+Time+Ago+Mutton+Chuan+Shanghai"
+      }
+    ]
+  },
+  {
+    dayNum: "Day 3",
+    date: "Tue, Oct 13",
+    title: "Heritage French Concession, Temple & Garden",
+    routeMap: "https://maps.google.com/?saddr=Wukang+Building+Shanghai&daddr=Huaihai+Middle+Road+Shanghai+to:Xintiandi+Shanghai+to:Jing'an+Temple+Shanghai+to:Yuyuan+Garden+Shanghai+to:North+Bund+Shanghai",
+    stops: [
+      {
+        time: "09:00",
+        hours: "Akses Luar 24 Jam",
+        name: "Wukang Building (武康大楼)",
+        address: "No. 1858 Huaihai Middle Road, Xuhui District, Shanghai",
+        metroLine: "Line 10 / Exit 7",
+        metroClass: "line-10",
+        metroText: "Naik <b>Line 10</b> dari East Nanjing Rd ➔ Turun di <b>Stasiun Jiao Tong University</b>.",
+        note: "Gedung ikonik berbentuk kapal peninggalan bersejarah.",
+        img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500&q=80",
+        map: "https://maps.google.com/?q=Wukang+Building+Shanghai"
+      },
+      {
+        time: "11:00",
+        hours: "10:00 - 22:00",
+        name: "Huaihai Road (M) & LOUIS VUITTON Flagship",
+        address: "Middle Huaihai Road, Xuhui District, Shanghai",
+        metroLine: "Line 1 / Line 10",
+        metroClass: "line-10",
+        metroText: "Jalan kaki menyusuri kawasan French Concession ke arah Timur menuju Huaihai Road.",
+        note: "Kawasan belanja kelas atas dan spot toko flagship eksklusif.",
+        img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&q=80",
+        map: "https://maps.google.com/?q=Huaihai+Middle+Road+Shanghai"
+      },
+      {
+        time: "12:30",
+        hours: "10:00 - 22:00",
+        name: "Sinan Mansions & Xintiandi (新天地)",
+        address: "Sinan Road / Madang Road, Huangpu District, Shanghai",
+        metroLine: "Line 10 / Exit 6",
+        metroClass: "line-10",
+        metroText: "Dari Huaihai Rd naik <b>Line 10</b> 1 stasiun ➔ Turun di <b>Stasiun Xintiandi</b>.",
+        note: "Restorasi rumah arsitektur Shikumen tradisional menjadi area kafe & restoran.",
+        img: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=500&q=80",
+        map: "https://maps.google.com/?q=Xintiandi+Shanghai"
+      },
+      {
+        time: "14:30",
+        hours: "08:00 - 17:00",
+        name: "Jing'an Temple (静安寺)",
+        address: "No. 1686 Nanjing West Road, Jing'an District, Shanghai",
+        metroLine: "Line 2 / Exit 1",
+        metroClass: "line-2",
+        metroText: "Naik <b>Line 2</b> dari People's Square / West Nanjing Rd ➔ Turun di <b>Stasiun Jing'an Temple</b>.",
+        note: "Kuil Buddha megah beratap emas kontras di tengah gedung pencakar langit.",
+        img: "https://images.unsplash.com/photo-1548013146-72479768bada?w=500&q=80",
+        map: "https://maps.google.com/?q=Jing'an+Temple+Shanghai"
+      },
+      {
+        time: "16:30",
+        hours: "08:30 - 16:45",
+        name: "Yuyuan Garden (豫园)",
+        address: "No. 279 Yuyuan Road, Huangpu District, Shanghai",
+        metroLine: "Line 10 / Exit 1",
+        metroClass: "line-10",
+        metroText: "Naik <b>Line 10</b> arah Xinjiangwancheng ➔ Turun di <b>Stasiun Yuyuan Garden</b>.",
+        note: "Taman lanskap klasik Tiongkok peninggalan Dinasti Ming.",
+        img: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?w=500&q=80",
+        map: "https://maps.google.com/?q=Yuyuan+Garden+Shanghai"
+      },
+      {
+        time: "19:00",
+        hours: "Akses Luar 24 Jam",
+        name: "North Bund (北外滩)",
+        address: "Dongdaming Road, Hongkou District, Shanghai",
+        metroLine: "Line 12 / Exit 2",
+        metroClass: "line-default",
+        metroText: "Naik <b>Line 12</b> ➔ Turun di <b>International Cruise Terminal Station</b>.",
+        note: "Pemandangan tepi sungai malam hari tanpa keramaian berlebih.",
+        img: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=500&q=80",
+        map: "https://maps.google.com/?q=North+Bund+Shanghai"
+      }
+    ]
+  },
+  {
+    dayNum: "Day 4",
+    date: "Wed, Oct 14",
+    title: "Suzhou Day Trip (Full Day 08:00 - 21:00 & Kuliner Viral)",
+    routeMap: "https://maps.google.com/?saddr=Suzhou+Railway+Station&daddr=Humble+Administrator's+Garden+Suzhou+to:Suzhou+Museum+to:Pingjiang+Road+Suzhou+to:Tiger+Hill+Suzhou+to:Shantang+Street+Suzhou+to:Jinji+Lake+Suzhou",
+    stops: [
+      {
+        time: "08:00 - 08:45",
+        hours: "24 Jam Operasional",
+        name: "Kereta Cepat Shanghai ➔ Suzhou Railway Station (苏州站)",
+        address: "Gusu District, Suzhou, Jiangsu",
+        metroLine: "Kereta Cepat (High-Speed Rail)",
+        metroClass: "line-1",
+        metroText: "Naik Kereta Cepat dari Shanghai Railway Station (~25-30 menit perjalanan).",
+        note: "Tiba di Stasiun Suzhou, siap memulai tur seharian penuh.",
+        img: "https://images.unsplash.com/photo-1542296332-2e4473faf563?w=500&q=80",
+        map: "https://maps.google.com/?q=Suzhou+Railway+Station"
+      },
+      {
+        time: "09:15 - 11:00",
+        hours: "07:30 - 17:30",
+        name: "Humble Administrator's Garden (拙政园)",
+        address: "No. 178 Northeast Road, Gusu District, Suzhou",
+        metroLine: "Suzhou Metro Line 4",
+        metroClass: "line-default",
+        metroText: "Dari Stasiun Suzhou naik <b>Metro Line 4</b> ➔ Turun di <b>Beisita Station</b>, jalan kaki ~10 menit.",
+        note: "Taman air klasik terbesar dan paling terkenal di Suzhou.",
+        img: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?w=500&q=80",
+        map: "https://maps.google.com/?q=Humble+Administrator's+Garden+Suzhou"
+      },
+      {
+        time: "11:15 - 12:30",
+        hours: "09:00 - 17:00 (Tutup Senin)",
+        name: "Suzhou Museum (苏州博物馆)",
+        address: "No. 204 Northeast Road, Gusu District, Suzhou",
+        metroLine: "Jalan Kaki ~3 Menit",
+        metroClass: "line-default",
+        metroText: "Berada tepat di sebelah Humble Administrator's Garden.",
+        note: "Museum arsitektur memukau perpaduan tradisional dan modern karya I.M. Pei.",
+        img: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=500&q=80",
+        map: "https://maps.google.com/?q=Suzhou+Museum"
+      },
+      {
+        time: "12:30 - 14:30",
+        hours: "Akses 24 Jam",
+        name: "Pingjiang Road (平江路) & Kuliner Viral / Bakery",
+        address: "Pingjiang Road, Gusu District, Suzhou",
+        metroLine: "Jalan Kaki ~5 Menit",
+        metroClass: "line-default",
+        metroText: "Menyeberang jalan dari area museum langsung memasuki kanal bersejarah Pingjiang.",
+        note: "Menyusuri kanal air sambil mencoba kuliner viral: <b>Butterful & Creamorous</b> (pastry croissant hits), <b>CHAGEE</b> (jasmine milk tea viral), dan ketan mochi osmanthus khas Suzhou.",
+        img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500&q=80",
+        map: "https://maps.google.com/?q=Pingjiang+Road+Suzhou"
+      },
+      {
+        time: "15:00 - 16:45",
+        hours: "07:30 - 17:30",
+        name: "Tiger Hill Pagoda (云岩寺塔)",
+        address: "No. 8 Huqiu Mountain, Gusu District, Suzhou",
+        metroLine: "Taxi / Bus Line 1",
+        metroClass: "line-default",
+        metroText: "Naik taksi singkat (~15 menit) dari Pingjiang Road menuju Tiger Hill.",
+        note: "Pagoda miring bersejarah berusia lebih dari 1.000 tahun di atas bukit buatan.",
+        img: "https://images.unsplash.com/photo-1548013146-72479768bada?w=500&q=80",
+        map: "https://maps.google.com/?q=Tiger+Hill+Suzhou"
+      },
+      {
+        time: "17:15 - 19:15",
+        hours: "Akses 24 Jam (Toko s/d 22:00)",
+        name: "Shantang Street Night View (山塘街) & Street Food",
+        address: "No. 45 Guangji Road, Gusu District, Suzhou",
+        metroLine: "Suzhou Line 2 / Exit 1",
+        metroClass: "line-default",
+        metroText: "Naik <b>Suzhou Metro Line 2</b> ➔ Turun di <b>Shantang Jie Station</b>.",
+        note: "Suasana malam kota air dengan deretan lampion merah yang memantul di kanal & jajanan shengjianbao.",
+        img: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=500&q=80",
+        map: "https://maps.google.com/?q=Shantang+Street+Suzhou"
+      },
+      {
+        time: "19:30 - 20:45",
+        hours: "Akses 24 Jam",
+        name: "Jinji Lake & Gate of the Orient CBD (金鸡湖)",
+        address: "SIP Area, Suzhou, Jiangsu",
+        metroLine: "Suzhou Line 1 / Exit 3",
+        metroClass: "line-default",
+        metroText: "Naik <b>Suzhou Metro Line 1</b> ➔ Turun di <b>Dongfangzhimen Station</b>.",
+        note: "Pemandangan gedung modern 'Gate of the Orient' sebelum kembali naik kereta ke Shanghai.",
+        img: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=500&q=80",
+        map: "https://maps.google.com/?q=Jinji+Lake+Suzhou"
+      },
+      {
+        time: "21:00 - 21:30",
+        hours: "24 Jam Operasional",
+        name: "Kembali ke Shanghai via Kereta Cepat",
+        address: "Suzhou Railway Station ➔ Shanghai Station",
+        metroLine: "Kereta Cepat (High-Speed Rail)",
+        metroClass: "line-1",
+        metroText: "Naik Kereta Cepat dari Suzhou Railway Station kembali ke pusat kota Shanghai.",
+        note: "Kembali ke Shanghai untuk beristirahat di hotel.",
+        img: "https://images.unsplash.com/photo-1542296332-2e4473faf563?w=500&q=80",
+        map: "https://maps.google.com/?q=Suzhou+Railway+Station"
+      }
+    ]
+  },
+  {
+    dayNum: "Day 5",
+    date: "Thu, Oct 15",
+    title: "Lingang Coastal, Planetarium & Ocean Park",
+    routeMap: "https://maps.google.com/?saddr=Shanghai+Astronomy+Museum&daddr=Shanghai+Haichang+Ocean+Park+to:Dishui+Lake+Shanghai",
+    stops: [
+      {
+        time: "09:30",
+        hours: "09:30 - 16:00 (Tutup Senin)",
+        name: "Shanghai Astronomy Museum (上海天文馆)",
+        address: "No. 380 Lingang Avenue, Pudong New Area, Shanghai",
+        metroLine: "Line 16 / Exit 1",
+        metroClass: "line-16",
+        metroText: "Naik <b>Line 16 Express</b> ➔ Turun di stasiun akhir <b>Dishui Lake Station</b>.",
+        note: "Planetarium terluas di dunia dengan desain futuristik tanpa garis lurus.",
+        img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&q=80",
+        map: "https://maps.google.com/?q=Shanghai+Astronomy+Museum"
+      },
+      {
+        time: "12:30",
+        hours: "09:00 - 17:30",
+        name: "Shanghai Haichang Ocean Park",
+        address: "No. 166 Yinfei Road, Pudong New Area, Shanghai",
+        metroLine: "Bus Lingang 1 / Taxi ~10 Menit",
+        metroClass: "line-16",
+        metroText: "Dari Stasiun Dishui Lake naik Bus Pengumpan Lingang Line 1 menuju Ocean Park.",
+        note: "Taman rekreasi biota laut raksasa dan pertunjukan paus orca.",
+        img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=500&q=80",
+        map: "https://maps.google.com/?q=Shanghai+Haichang+Ocean+Park"
+      },
+      {
+        time: "16:00",
+        hours: "Akses 24 Jam",
+        name: "Dishui Lake & Duoyun Bookstore (滴水湖)",
+        address: "Huanhu West 1st Rd, Pudong New Area, Shanghai",
+        metroLine: "Line 16 / Exit 2",
+        metroClass: "line-16",
+        metroText: "Kembali ke area pusat Danau Dishui di sekitar stasiun metro.",
+        note: "Danau buatan lingkaran raksasa dan toko buku panorama danau.",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80",
+        map: "https://maps.google.com/?q=Dishui+Lake+Shanghai"
+      }
+    ]
+  },
+  {
+    dayNum: "Day 6",
+    date: "Fri, Oct 16",
+    title: "Situs Budaya Air, Pusat Grosir & Night Bund",
+    routeMap: "https://maps.google.com/?saddr=Guangfulin+Cultural+Relics+Shanghai&daddr=Qipulu+Wholesale+Market+Shanghai+to:Nanjing+Road+West+Shanghai+to:The+Bund+Shanghai",
+    stops: [
+      {
+        time: "09:00",
+        hours: "09:00 - 17:00",
+        name: "Guangfulin Culture Relics (广富林文化遗址)",
+        address: "No. 3260 Guangfulin Road, Songjiang District, Shanghai",
+        metroLine: "Line 9 / Exit 3",
+        metroClass: "line-default",
+        metroText: "Naik <b>Line 9</b> ➔ Turun di <b>Songjiang University Town Station</b>, lanjut bus/taksi 5 menit.",
+        note: "Situs arkeologi bersejarah dengan bangunan museum yang tampak tenggelam di atas air.",
+        img: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?w=500&q=80",
+        map: "https://maps.google.com/?q=Guangfulin+Cultural+Relics+Shanghai"
+      },
+      {
+        time: "14:00",
+        hours: "06:00 - 18:00",
+        name: "Qipulu Clothing Wholesale Market (七浦路服饰商业街)",
+        address: "No. 168 Qipulu Road, Jing'an District, Shanghai",
+        metroLine: "Line 10 / Line 12",
+        metroClass: "line-10",
+        metroText: "Naik <b>Line 10</b> ➔ Turun di <b>Tiantongan Road Station</b> (Exit 6).",
+        note: "Kompleks gedung grosir pakaian terbesar untuk belanja fesyen terjangkau.",
+        img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&q=80",
+        map: "https://maps.google.com/?q=Qipulu+Wholesale+Market+Shanghai"
+      },
+      {
+        time: "17:00",
+        hours: "10:00 - 22:00",
+        name: "Nanjing Road Pedestrian Street (南京东路)",
+        address: "Nanjing East Road, Huangpu District, Shanghai",
+        metroLine: "Line 2 / Line 10",
+        metroClass: "line-2",
+        metroText: "Jalan kaki langsung menuju jalur pedestrian Nanjing Road.",
+        note: "Pusat belanja pedestrian paling ramai di Shanghai.",
+        img: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=500&q=80",
+        map: "https://maps.google.com/?q=Nanjing+Road+Pedestrian+Street"
+      },
+      {
+        time: "19:00",
+        hours: "Akses 24 Jam (Lampu Padam 22:00)",
+        name: "The Bund Promenade (外滩)",
+        address: "Zhongshan East 1st Rd, Huangpu District, Shanghai",
+        metroLine: "Jalan Kaki ~8 Menit",
+        metroClass: "line-2",
+        metroText: "Menelusuri Nanjing Road East lurus ke arah timur sampai tepi Sungai Huangpu.",
+        note: "Pemandangan cakrawala malam hari gedung Eropa klasik vs pencakar langit Lujiazui.",
+        img: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=500&q=80",
+        map: "https://maps.google.com/?q=The+Bund+Shanghai"
+      }
+    ]
+  },
+  {
+    dayNum: "Day 7",
+    date: "Sat, Oct 17",
+    title: "Greenhouse, Arsitektur Eksentrik & 1000 Trees",
+    routeMap: "https://maps.google.com/?saddr=Shanghai+Greenhouse+Garden&daddr=1933+Old+Millfun+Shanghai+to:1000+Trees+Shanghai",
+    stops: [
+      {
+        time: "09:00",
+        hours: "09:00 - 17:00",
+        name: "Shanghai Greenhouse Garden (上海温室花园)",
+        address: "Expo Cultural Park, Pudong New Area, Shanghai",
+        metroLine: "Line 7 / Exit 4",
+        metroClass: "line-7",
+        metroText: "Naik <b>Line 7</b> ➔ Turun di <b>Houtan Station</b>.",
+        note: "Taman rumah kaca raksasa eks-pameran Expo dengan koleksi tanaman langka.",
+        img: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=500&q=80",
+        map: "https://maps.google.com/?q=Shanghai+Greenhouse+Garden"
+      },
+      {
+        time: "12:00",
+        hours: "10:00 - 21:00",
+        name: "Lailai Snack Dumpling (莱莱小吃)",
+        address: "No. 506 Tianjin Road, Huangpu District, Shanghai",
+        metroLine: "Line 2 / Exit 14",
+        metroClass: "line-2",
+        metroText: "Naik <b>Line 2</b> ➔ Turun di <b>People's Square Station</b>.",
+        note: "Mencicipi Xiaolongbao kepiting segar legendaris rekomendasi TripAdvisor.",
+        img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80",
+        map: "https://maps.google.com/?q=Lailai+Snack+Shanghai"
+      },
+      {
+        time: "14:00",
+        hours: "09:00 - 21:00",
+        name: "1933 Old Millfun (1933老场坊)",
+        address: "No. 10 Shajing Road, Hongkou District, Shanghai",
+        metroLine: "Line 4 / Line 10",
+        metroClass: "line-10",
+        metroText: "Naik <b>Line 10</b> ➔ Turun di <b>Hailun Road Station</b> (Exit 2).",
+        note: "Eks bangunan rumah jagal gaya Art Deco dengan arsitektur tangga labirin semen.",
+        img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500&q=80",
+        map: "https://maps.google.com/?q=1933+Old+Millfun+Shanghai"
+      },
+      {
+        time: "16:30",
+        hours: "10:00 - 22:00",
+        name: "Tian'an 1000 Trees Mall (天安千树)",
+        address: "No. 600 Moganshan Road, Putuo District, Shanghai",
+        metroLine: "Line 13 / Exit 1",
+        metroClass: "line-default",
+        metroText: "Naik <b>Line 13</b> ➔ Turun di <b>Jiangning Road Station</b>.",
+        note: "Mal futuristik unik yang dirancang seperti Pegunungan Babilonia berhias 1.000 pohon.",
+        img: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=500&q=80",
+        map: "https://maps.google.com/?q=1000+Trees+Shanghai"
+      }
+    ]
+  },
+  {
+    dayNum: "Day 8",
+    date: "Sun, Oct 18",
+    title: "Outlet Shopping, Dessert/Bakery Tour & Kepulangan (Full s/d 21:00)",
+    routeMap: "https://maps.google.com/?saddr=Bicester+Village+Shanghai&daddr=Anfu+Road+Shanghai+to:Hanting+Premium+Hotel+Shanghai+East+Nanjing+Road+to:Shanghai+Pudong+International+Airport",
+    stops: [
+      {
+        time: "09:30 - 12:30",
+        hours: "09:30 - 21:00",
+        name: "Bicester Village Shanghai Outlet (比斯特上海购物村)",
+        address: "No. 88 Shendi East Road, Pudong New Area, Shanghai",
+        metroLine: "Line 11 / Exit 4",
+        metroClass: "line-11",
+        metroText: "Naik <b>Line 11</b> menuju <b>Disney Resort Station</b> ➔ Lanjut Shuttle Bus Outlet ~5 menit.",
+        note: "Belanja produk brand luxury internasional dengan harga diskon outlet resmi.",
+        img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&q=80",
+        map: "https://maps.google.com/?q=Bicester+Village+Shanghai"
+      },
+      {
+        time: "13:30 - 16:30",
+        hours: "08:00 - 22:00",
+        name: "Anfu Road & Wukang Road (Bakery & Dessert Hotspots)",
+        address: "Anfu Road, Xuhui District, Shanghai",
+        metroLine: "Line 1 / Line 7 / Line 10",
+        metroClass: "line-10",
+        metroText: "Naik Metro Line 10 ➔ Turun di <b>Jiao Tong University Station</b> / <b>Changshu Road Station</b>.",
+        note: "Kawasan paling hits di Shanghai untuk berburu kuliner viral & dessert (TripAdvisor): <b>Pain Chaud</b> (French pastry), <b>Lilian Bakery</b> (egg tart legendaris), <b>Manner Coffee</b>, & <b>Luneurs</b> (artisan gelato).",
+        img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80",
+        map: "https://maps.google.com/?q=Anfu+Road+Shanghai"
+      },
+      {
+        time: "17:00 - 18:00",
+        hours: "Ambil Bagasi di Resepsionis",
+        name: "Pengambilan Koper di Hotel (Hanting Premium East Nanjing Rd)",
+        address: "No. 200 Middle Henan Road, Huangpu District, Shanghai",
+        metroLine: "Line 2 / Line 10",
+        metroClass: "line-2",
+        metroText: "Kembali ke pusat kota via <b>Line 2 / Line 10</b> menuju Stasiun East Nanjing Road.",
+        note: "Mengambil koper di resepsionis hotel & merapikan belanjaan.",
+        img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&q=80",
+        map: "https://maps.google.com/?q=Hanting+Premium+Hotel+Shanghai+East+Nanjing+Road"
+      },
+      {
+        time: "18:30 - 21:00",
+        hours: "Penerbangan Pulang ~21:00+",
+        name: "Shanghai Pudong International Airport (PVG)",
+        address: "S122 Yingbin Expy, Pudong, Shanghai",
+        metroLine: "Line 2 / Maglev Train",
+        metroClass: "line-2",
+        metroText: "Naik <b>Line 2</b> atau sambung <b>Maglev Train</b> dari Stasiun Longyang Road (~8 menit ke bandara).",
+        note: "Tiba di bandara sekitar jam 19:00 - 19:30 untuk proses check-in bagasi, imigrasi, dan penerbangan pulang malam.",
+        img: "https://images.unsplash.com/photo-1542296332-2e4473faf563?w=500&q=80",
+        map: "https://maps.google.com/?q=Shanghai+Pudong+International+Airport"
+      }
+    ]
+  }
+];
+
+const container = document.getElementById('days');
+
+DATA.forEach(day => {
+  const dayEl = document.createElement('div');
+  dayEl.className = 'day';
+
+  let routeMapHtml = '';
+  if (day.routeMap) {
+    routeMapHtml = `
+      <div class="route-map-card">
+        <h4>🗺️ Peta Navigasi Terpadu Rute Searah ${day.dayNum}</h4>
+        <a href="${day.routeMap}" target="_blank" rel="noopener" class="route-map-btn">
+          🗺️ Buka Rute Hari Ini di Google Maps
+        </a>
+      </div>
+    `;
+  }
+
+  let stopsHtml = '';
+  day.stops.forEach(s => {
+    let metroHtml = '';
+    if (s.metroText) {
+      metroHtml = `
+        <div class="metro-box">
+          <span class="metro-badge ${s.metroClass || 'line-default'}">${s.metroLine}</span>
+          ${s.metroText}
+        </div>
+      `;
+    }
+
+    stopsHtml += `
+      <div class="stop-card">
+        <div class="stop-thumb">
+          <img src="${s.img}" alt="${s.name}" loading="lazy">
+        </div>
+        <div class="stop-body">
+          <div>
+            <div class="stop-header">
+              <span class="stop-time">${s.time}</span>
+              <span class="stop-hours">⏰ ${s.hours}</span>
+            </div>
+            <div class="stop-name">${s.name}</div>
+            <div class="stop-address">📍 ${s.address}</div>
+            ${metroHtml}
+            <div class="stop-note">${s.note}</div>
+          </div>
+          <a href="${s.map}" target="_blank" rel="noopener" class="map-btn">
+            🗺️ Buka Titik Lokasi
+          </a>
+        </div>
+      </div>
+    `;
+  });
+
+  dayEl.innerHTML = `
+    <div class="day-head">
+      <div class="day-num-wrap">
+        <span class="day-num">${day.dayNum}</span>
+        <span class="day-date">${day.date}</span>
+      </div>
+      <div class="day-title">${day.title}</div>
+    </div>
+    ${routeMapHtml}
+    <div class="stops">${stopsHtml}</div>
+  `;
+
+  container.appendChild(dayEl);
+});
+</script>
+
+</body>
+</html>
